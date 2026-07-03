@@ -1,0 +1,51 @@
+/** Localized city names and tips */
+export const cityContent = {
+  berlin: {
+    en: { name: 'Berlin', tip: 'Appointments required at most Bürgerämter. Book 2–4 weeks ahead on service.berlin.de.' },
+    ar: { name: 'برلين', tip: 'المواعيد مطلوبة في معظم مكاتب Bürgeramt. احجز قبل 2–4 أسابيع على service.berlin.de.' },
+    tr: { name: 'Berlin', tip: "Çoğu Bürgeramt'ta randevu gerekli. service.berlin.de'den 2–4 hafta önceden ayırtın." },
+    hi: { name: 'बर्लिन', tip: 'अधिकांश Bürgeramt में अपॉइंटमेंट जरूरी। service.berlin.de पर 2–4 सप्ताह पहले बुक करें।' },
+    uk: { name: 'Берлін', tip: 'У більшості Bürgeramt потрібен запис. Бронюйте за 2–4 тижні на service.berlin.de.' },
+    es: { name: 'Berlín', tip: 'Cita obligatoria en la mayoría de Bürgerämter. Reserva 2–4 semanas antes en service.berlin.de.' },
+  },
+  munich: {
+    en: { name: 'Munich', tip: 'Munich Bürgerbüro appointments fill quickly — book as soon as you have your lease.' },
+    ar: { name: 'ميونخ', tip: 'مواعيد Bürgerbüro في ميونخ تمتلئ بسرعة — احجز فور حصولك على عقد الإيجار.' },
+    tr: { name: 'Münih', tip: 'Münih Bürgerbüro randevuları hızla doluyor — kira sözleşmeniz olur olmaz ayırtın.' },
+    hi: { name: 'म्यूनिख', tip: 'म्यूनिख Bürgerbüro अपॉइंटमेंट जल्दी भर जाते हैं — लीज मिलते ही बुक करें।' },
+    uk: { name: 'Мюнхен', tip: 'Записи в Bürgerbüro Мюнхена швидко займаються — бронюйте одразу після договору оренди.' },
+    es: { name: 'Múnich', tip: 'Las citas del Bürgerbüro de Múnich se agotan rápido — reserva en cuanto tengas el contrato.' },
+  },
+  hamburg: {
+    en: { name: 'Hamburg', tip: 'Use the Hamburg Terminvereinbarung portal. Some Bezirke offer limited walk-in hours.' },
+    ar: { name: 'هامبورغ', tip: 'استخدم بوابة Terminvereinbarung في هامبورغ. بعض المناطق تقدم ساعات محدودة بدون موعد.' },
+    tr: { name: 'Hamburg', tip: 'Hamburg Terminvereinbarung portalını kullanın. Bazı ilçeler sınırlı randevusuz saat sunar.' },
+    hi: { name: 'हैम्बर्ग', tip: 'Hamburg Terminvereinbarung पोर्टल उपयोग करें। कुछ Bezirke सीमित walk-in घंटे देते हैं।' },
+    uk: { name: 'Гамбург', tip: 'Використовуйте портал Terminvereinbarung Гамбурга. Деякі Bezirke мають обмежені години без запису.' },
+    es: { name: 'Hamburgo', tip: 'Usa el portal Terminvereinbarung de Hamburgo. Algunos Bezirke tienen horas limitadas sin cita.' },
+  },
+  frankfurt: {
+    en: { name: 'Frankfurt', tip: 'Frankfurt Bürgerämter use online booking. Financial district areas get busy fast.' },
+    ar: { name: 'فرانكفurt', tip: 'مكاتب Bürgeramt في فرانكفurt تستخدم الحجز الإلكتروني. المناطق المالية مزدحمة بسرعة.' },
+    tr: { name: 'Frankfurt', tip: 'Frankfurt Bürgerämter online randevu kullanır. Finans bölgesi hızla doluyor.' },
+    hi: { name: 'फ्रैंकफर्ट', tip: 'Frankfurt Bürgerämter ऑनलाइन बुकिंग करते हैं। वित्तीय जिले जल्दी व्यस्त हो जाते हैं।' },
+    uk: { name: 'Франкфурт', tip: 'Bürgerämter Франкфурта використовують онлайн-запис. Фінансовий район швидко заповнюється.' },
+    es: { name: 'Fráncfort', tip: 'Los Bürgerämter de Fráncfort usan reserva online. El distrito financiero se llena rápido.' },
+  },
+  cologne: {
+    en: { name: 'Cologne', tip: 'Some Köln Bürgerämter accept walk-ins early morning — check your Bezirk website.' },
+    ar: { name: 'كولonia', tip: 'بعض مكاتب Köln Bürgeramt تقبل الزيارة صباحاً بدون موعد — تحقق من موقع Bezirk.' },
+    tr: { name: 'Köln', tip: 'Bazı Köln Bürgerämter sabah erken randevusuz kabul eder — Bezirk web sitesine bakın.' },
+    hi: { name: 'कोलोन', tip: 'कुछ Köln Bürgerämter सुबह walk-in स्वीकार करते हैं — Bezirk वेबसाइट देखें।' },
+    uk: { name: 'Кельн', tip: 'Деякі Bürgerämter Köln приймають без запису вранці — перевірте сайт Bezirk.' },
+    es: { name: 'Colonia', tip: 'Algunos Bürgerämter de Köln aceptan sin cita por la mañana — consulta la web de tu Bezirk.' },
+  },
+  other: {
+    en: { name: 'Other city', tip: 'Search "[your city] Bürgeramt Terminvereinbarung" for your local registration office.' },
+    ar: { name: 'مدينة أخرى', tip: 'ابحث عن "[مدينتك] Bürgeramt Terminvereinbarung" لمكتب التسجيل المحلي.' },
+    tr: { name: 'Diğer şehir', tip: '"[şehriniz] Bürgeramt Terminvereinbarung" arayarak yerel kayıt ofisinizi bulun.' },
+    hi: { name: 'अन्य शहर', tip: '"[आपका शहर] Bürgeramt Terminvereinbarung" खोजें स्थानीय पंजीकरण कार्यालय के लिए।' },
+    uk: { name: 'Інше місто', tip: 'Шукайте "[ваше місто] Bürgeramt Terminvereinbarung" для місцевого офісу реєстрації.' },
+    es: { name: 'Otra ciudad', tip: 'Busca "[tu ciudad] Bürgeramt Terminvereinbarung" para tu oficina de registro local.' },
+  },
+}

@@ -26,7 +26,7 @@ export const cityContent = {
   },
   frankfurt: {
     en: { name: 'Frankfurt', tip: 'Frankfurt Bürgerämter use online booking. Financial district areas get busy fast.' },
-    ar: { name: 'فرانكفurt', tip: 'مكاتب Bürgeramt في فرانكفurt تستخدم الحجز الإلكتروني. المناطق المالية مزدحمة بسرعة.' },
+    ar: { name: 'فرانكفورت', tip: 'مكاتب Bürgeramt في فرانكفورت تستخدم الحجز الإلكتروني. المناطق المالية مزدحمة بسرعة.' },
     tr: { name: 'Frankfurt', tip: 'Frankfurt Bürgerämter online randevu kullanır. Finans bölgesi hızla doluyor.' },
     hi: { name: 'फ्रैंकफर्ट', tip: 'Frankfurt Bürgerämter ऑनलाइन बुकिंग करते हैं। वित्तीय जिले जल्दी व्यस्त हो जाते हैं।' },
     uk: { name: 'Франкфурт', tip: 'Bürgerämter Франкфурта використовують онлайн-запис. Фінансовий район швидко заповнюється.' },
@@ -34,7 +34,7 @@ export const cityContent = {
   },
   cologne: {
     en: { name: 'Cologne', tip: 'Some Köln Bürgerämter accept walk-ins early morning — check your Bezirk website.' },
-    ar: { name: 'كولonia', tip: 'بعض مكاتب Köln Bürgeramt تقبل الزيارة صباحاً بدون موعد — تحقق من موقع Bezirk.' },
+    ar: { name: 'كولونيا', tip: 'بعض مكاتب Köln Bürgeramt تقبل الزيارة صباحاً بدون موعد — تحقق من موقع Bezirk.' },
     tr: { name: 'Köln', tip: 'Bazı Köln Bürgerämter sabah erken randevusuz kabul eder — Bezirk web sitesine bakın.' },
     hi: { name: 'कोलोन', tip: 'कुछ Köln Bürgerämter सुबह walk-in स्वीकार करते हैं — Bezirk वेबसाइट देखें।' },
     uk: { name: 'Кельн', tip: 'Деякі Bürgerämter Köln приймають без запису вранці — перевірте сайт Bezirk.' },

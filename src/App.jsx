@@ -8,7 +8,11 @@ import LanguageToggle from './components/LanguageToggle'
 import BottomNav from './components/BottomNav'
 import DeadlinePanel, { DeadlineBanner } from './components/DeadlinePanel'
 import DocumentVault from './components/DocumentVault'
+import SurvivalHub from './components/SurvivalHub'
 import Disclaimer from './components/Disclaimer'
+import Tour from './components/Tour'
+import Mascot from './components/Mascot'
+import JourneyComplete from './components/JourneyComplete'
 import { CityBadge } from './components/CityOfficeCard'
 import { getStepsForPersona, getStepById } from './data/stepsData'
 import { computeDeadlines } from './utils/deadlines'
@@ -24,6 +28,14 @@ import {
   syncChecklistFromDocs,
   isDisclaimerAccepted,
   acceptDisclaimer,
+  isTourDone,
+  markTourDone,
+  isMascotEnabled,
+  setMascotEnabled,
+  isJourneyCelebrated,
+  markJourneyCelebrated,
+  loadLanguage,
+  saveLanguage,
 } from './utils/storage'
 import { t } from './i18n/translations'
 import { isNativeApp, setBackButtonHandler } from './native'
@@ -34,16 +46,52 @@ export default function App() {
   const [persona, setPersona] = useState(() => loadProfile()?.persona ?? null)
   const [profile, setProfile] = useState(() => loadProfile())
   const [selectedStepId, setSelectedStepId] = useState(null)
-  const [language, setLanguage] = useState('en')
+  const [language, setLanguageState] = useState(() => loadLanguage())
+  const setLanguage = useCallback((lang) => {
+    setLanguageState(lang)
+    saveLanguage(lang)
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+  }, [language])
   const [checklist, setChecklist] = useState(() => loadChecklist())
   const [completedSteps, setCompletedSteps] = useState(() => new Set(loadCompletedSteps()))
   const [disclaimerOk, setDisclaimerOk] = useState(() => isDisclaimerAccepted())
   const [menuOpen, setMenuOpen] = useState(false)
+  const [tourOpen, setTourOpen] = useState(false)
+  const [mascotOn, setMascotOn] = useState(() => isMascotEnabled())
+  const [celebrateOpen, setCelebrateOpen] = useState(false)
+
+  const toggleMascot = () => {
+    const next = !mascotOn
+    setMascotOn(next)
+    setMascotEnabled(next)
+    setMenuOpen(false)
+  }
 
   const handleAcceptDisclaimer = useCallback(() => {
     acceptDisclaimer()
     setDisclaimerOk(true)
   }, [])
+
+  const handleCloseTour = useCallback(() => {
+    markTourDone()
+    setTourOpen(false)
+  }, [])
+
+  const handleStartTour = () => {
+    setMenuOpen(false)
+    setTourOpen(true)
+  }
+
+  // Show the guided tour once, the first time the user reaches the main app.
+  useEffect(() => {
+    if (disclaimerOk && screen === 'main' && profile?.setupComplete && !isTourDone()) {
+      setTourOpen(true)
+    }
+  }, [disclaimerOk, screen, profile])
 
   // Restore session if profile exists
   useEffect(() => {
@@ -65,25 +113,41 @@ export default function App() {
 
   const todayKey = profile ? getTodayInTimezone(resolveTimezone(profile)) : getTodayInTimezone(resolveTimezone(null))
 
+  const effectiveCompletedIds = useMemo(() => {
+    const ids = new Set(completedSteps)
+    for (const step of rawSteps) {
+      const items = step.checklistItems || []
+      if (items.length > 0 && items.every((_, i) => checklist[`${step.id}-${i}`])) {
+        ids.add(step.id)
+      }
+    }
+    return ids
+  }, [rawSteps, completedSteps, checklist])
+
   const deadlines = useMemo(
-    () => (profile ? localizeDeadlines(computeDeadlines(profile, persona), language) : []),
-    [profile, persona, language, todayKey]
+    () => (profile ? localizeDeadlines(computeDeadlines(profile, persona, effectiveCompletedIds), language) : []),
+    [profile, persona, effectiveCompletedIds, language, todayKey]
   )
 
   const urgentCount = deadlines.filter((d) => d.status === 'overdue' || d.status === 'urgent').length
 
   const selectedStep = selectedStepId ? localizeStep(getStepById(selectedStepId), language) : null
 
-  const doneCount = useMemo(() => {
-    return steps.filter((step) => {
-      if (completedSteps.has(step.id)) return true
-      const items = step.checklistItems || []
-      if (items.length === 0) return false
-      return items.every((_, i) => checklist[`${step.id}-${i}`])
-    }).length
-  }, [steps, completedSteps, checklist])
+  const doneCount = useMemo(
+    () => steps.filter((step) => effectiveCompletedIds.has(step.id)).length,
+    [steps, effectiveCompletedIds]
+  )
 
   const progressPercent = steps.length > 0 ? Math.round((doneCount / steps.length) * 100) : 0
+
+  const allComplete = steps.length > 0 && doneCount === steps.length
+
+  useEffect(() => {
+    if (allComplete && profile?.setupComplete && !isJourneyCelebrated()) {
+      markJourneyCelebrated()
+      setCelebrateOpen(true)
+    }
+  }, [allComplete, profile?.setupComplete])
 
   const persistChecklist = useCallback((next) => {
     setChecklist(next)
@@ -92,7 +156,17 @@ export default function App() {
 
   const handlePersonaSelect = (personaType) => {
     setPersona(personaType)
-    setScreen('setup')
+    // If the user already completed setup, switching persona should be instant —
+    // keep their city/country/date and jump straight back into the app.
+    if (profile?.setupComplete) {
+      const updated = { ...profile, persona: personaType }
+      setProfile(updated)
+      saveProfile(updated)
+      setScreen('main')
+      setTab('journey')
+    } else {
+      setScreen('setup')
+    }
   }
 
   const handleSetupComplete = (newProfile) => {
@@ -140,6 +214,8 @@ export default function App() {
     screen,
     tab,
     menuOpen,
+    tourOpen,
+    celebrateOpen,
     disclaimerOk,
     hasProfile: !!profile?.setupComplete,
   }
@@ -147,6 +223,14 @@ export default function App() {
   useEffect(() => {
     setBackButtonHandler(() => {
       const s = navStateRef.current
+      if (s.celebrateOpen) {
+        setCelebrateOpen(false)
+        return true
+      }
+      if (s.tourOpen) {
+        handleCloseTour()
+        return true
+      }
       if (s.menuOpen) {
         setMenuOpen(false)
         return true
@@ -320,6 +404,24 @@ export default function App() {
                           <span className="text-lg">📍</span>
                           <span className="font-medium">{t(language, 'changeCity')}</span>
                         </button>
+                        <div className="h-px bg-gray-100" />
+                        <button
+                          onClick={handleStartTour}
+                          className="w-full text-left px-4 py-3 hover:bg-gray-50 active:bg-gray-100 flex items-center gap-3 text-sm"
+                        >
+                          <span className="text-lg">🧭</span>
+                          <span className="font-medium">{t(language, 'takeTour')}</span>
+                        </button>
+                        <div className="h-px bg-gray-100" />
+                        <button
+                          onClick={toggleMascot}
+                          className="w-full text-left px-4 py-3 hover:bg-gray-50 active:bg-gray-100 flex items-center gap-3 text-sm"
+                        >
+                          <span className="text-lg">🦉</span>
+                          <span className="font-medium">
+                            {t(language, mascotOn ? 'mascotHide' : 'mascotShow')}
+                          </span>
+                        </button>
                       </div>
                     </>
                   )}
@@ -369,12 +471,18 @@ export default function App() {
               <JourneyMap
                 persona={persona}
                 steps={steps}
+                checklist={checklist}
                 getStepStatus={getStepStatus}
                 onStepSelect={handleStepSelect}
+                onOpenHelp={() => setTab('help')}
                 language={language}
                 profile={profile}
               />
             </>
+          )}
+
+          {screen === 'main' && tab === 'help' && (
+            <SurvivalHub language={language} onStepSelect={handleStepSelect} />
           )}
 
           {screen === 'main' && tab === 'deadlines' && (
@@ -395,7 +503,9 @@ export default function App() {
               step={selectedStep}
               persona={persona}
               cityId={profile?.cityId}
+              profile={profile}
               checklist={checklist}
+              isStepComplete={completedSteps.has(selectedStep.id)}
               onToggleChecklistItem={(itemIndex) =>
                 toggleChecklistItem(selectedStep.id, itemIndex)
               }
@@ -409,7 +519,7 @@ export default function App() {
           )}
         </main>
 
-        {showEmergency && <EmergencyBar language={language} />}
+        {showEmergency && <EmergencyBar language={language} cityId={profile?.cityId} />}
         {showNav && (
           <BottomNav
             active={tab}
@@ -417,6 +527,26 @@ export default function App() {
             language={language}
             urgentCount={urgentCount}
           />
+        )}
+
+        {tourOpen && <Tour language={language} onClose={handleCloseTour} />}
+
+        {mascotOn && !tourOpen && (screen === 'main' || screen === 'step') && (
+          <Mascot
+            language={language}
+            screen={screen}
+            tab={tab}
+            stepId={selectedStep?.id}
+            stepTitle={selectedStep?.title}
+            onDisable={() => {
+              setMascotOn(false)
+              setMascotEnabled(false)
+            }}
+          />
+        )}
+
+        {celebrateOpen && (
+          <JourneyComplete language={language} onClose={() => setCelebrateOpen(false)} />
         )}
       </div>
     </div>

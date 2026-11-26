@@ -1,10 +1,9 @@
-/** Normalize user input for matching */
+/** Normalize user input for matching (Unicode-safe for Arabic, Hindi, Cyrillic, Turkish, etc.) */
 export function normalize(text) {
-  return text
+  return String(text || '')
     .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\w\säöüß-]/g, ' ')
+    .normalize('NFKC')
+    .replace(/[^\p{L}\p{M}\p{N}\s-]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 }

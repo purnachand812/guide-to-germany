@@ -1070,6 +1070,110 @@ export const assistantContent = {
       },
     ],
   },
+  aufenthaltstitel: {
+    en: [
+      {
+        keywords: [['book', 'appointment', 'termin', 'when', 'early']],
+        answer:
+          'Book your Ausländerbehörde appointment as soon as you complete Anmeldung — wait times in big cities like Berlin and Munich can be 6–12 weeks.',
+      },
+      {
+        keywords: [['expire', 'ablauf', 'fiktion', 'waiting', 'visa']],
+        answer:
+          'If you submit your application before your visa expires, your stay remains legal (§81 AufenthG). Ask for a Fiktionsbescheinigung (provisional certificate) if you need to travel or prove your status.',
+      },
+      {
+        keywords: [['eu', 'european', 'citizen', 'need']],
+        answer:
+          'EU, EEA, and Swiss citizens do NOT need an Aufenthaltstitel — Anmeldung at the Bürgeramt is enough.',
+      },
+    ],
+    ar: [
+      {
+        keywords: [['book', 'appointment', 'termin', 'موعد', 'حجز']],
+        answer:
+          'احجز موعد Ausländerbehörde فور إتمام Anmeldung — أوقات الانتظار في المدن الكبرى مثل برلين وميونخ قد تصل إلى 6–12 أسبوعاً.',
+      },
+      {
+        keywords: [['expire', 'fiktion', 'visa', 'انتهاء', 'تأشيرة']],
+        answer:
+          'إذا قدّمت طلبك قبل انتهاء التأشيرة، تبقى إقامتك قانونية (§81 AufenthG). اطلب Fiktionsbescheinigung إذا احتجت للسفر أو إثبات وضعك.',
+      },
+      {
+        keywords: [['eu', 'citizen', 'أوروبي', 'الاتحاد']],
+        answer:
+          'مواطنو الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية وسويسرا لا يحتاجون إلى Aufenthaltstitel — يكفي Anmeldung في Bürgeramt.',
+      },
+    ],
+    tr: [
+      {
+        keywords: [['book', 'appointment', 'termin', 'randevu']],
+        answer:
+          'Anmeldung işlemini tamamlar tamamlamaz Ausländerbehörde randevusu alın — Berlin ve Münih gibi büyük şehirlerde bekleme süresi 6–12 hafta olabilir.',
+      },
+      {
+        keywords: [['expire', 'fiktion', 'visa', 'vize', 'dol']],
+        answer:
+          'Vizeniz bitmeden başvurunuzu yaparsanız kalışınız yasal kalır (§81 AufenthG). Seyahat veya belge gerekirse Fiktionsbescheinigung isteyin.',
+      },
+      {
+        keywords: [['eu', 'citizen', 'ab', 'vatandaş']],
+        answer:
+          'AB, AEA ve İsviçre vatandaşlarının Aufenthaltstitel almasına gerek yoktur — Bürgeramt\'ta Anmeldung yeterlidir.',
+      },
+    ],
+    hi: [
+      {
+        keywords: [['book', 'appointment', 'termin', 'अपॉइंटमेंट']],
+        answer:
+          'Anmeldung पूरा होते ही Ausländerbehörde अपॉइंटमेंट बुक करें — बर्लिन और म्यूनिख जैसे बड़े शहरों में प्रतीक्षा समय 6–12 सप्ताह हो सकता है।',
+      },
+      {
+        keywords: [['expire', 'fiktion', 'visa', 'वीजा', 'समाप्त']],
+        answer:
+          'यदि आप वीजा समाप्त होने से पहले आवेदन कर देते हैं, तो आपका प्रवास कानूनी रहता है (§81 AufenthG)। यात्रा या प्रमाण के लिए Fiktionsbescheinigung माँगें।',
+      },
+      {
+        keywords: [['eu', 'citizen', 'ईयू']],
+        answer:
+          'EU, EEA और स्विस नागरिकों को Aufenthaltstitel की ज़रूरत नहीं होती — Bürgeramt में Anmeldung पर्याप्त है।',
+      },
+    ],
+    uk: [
+      {
+        keywords: [['book', 'appointment', 'termin', 'запис']],
+        answer:
+          'Запишіться до Ausländerbehörde одразу після Anmeldung — у великих містах на кшталт Берліна та Мюнхена очікування може тривати 6–12 тижнів.',
+      },
+      {
+        keywords: [['expire', 'fiktion', 'visa', 'віза', 'закінч']],
+        answer:
+          'Якщо подати заявку до закінчення візи, ваше перебування лишається законним (§81 AufenthG). Попросіть Fiktionsbescheinigung, якщо потрібно подорожувати або підтвердити статус.',
+      },
+      {
+        keywords: [['eu', 'citizen', 'єс']],
+        answer:
+          'Громадянам ЄС, ЄЕЗ та Швейцарії Aufenthaltstitel не потрібен — достатньо Anmeldung у Bürgeramt.',
+      },
+    ],
+    es: [
+      {
+        keywords: [['book', 'appointment', 'termin', 'cita']],
+        answer:
+          'Reserva tu cita en la Ausländerbehörde en cuanto completes el Anmeldung — en ciudades grandes como Berlín y Múnich la espera puede ser de 6–12 semanas.',
+      },
+      {
+        keywords: [['expire', 'fiktion', 'visa', 'caduca', 'visado']],
+        answer:
+          'Si envías tu solicitud antes de que caduque tu visado, tu estancia sigue siendo legal (§81 AufenthG). Pide una Fiktionsbescheinigung si necesitas viajar o acreditar tu estatus.',
+      },
+      {
+        keywords: [['eu', 'citizen', 'ue', 'europeo']],
+        answer:
+          'Los ciudadanos de la UE, EEE y Suiza NO necesitan Aufenthaltstitel — basta con el Anmeldung en el Bürgeramt.',
+      },
+    ],
+  },
 }
 
 export const assistantFallbacks = {
@@ -1121,5 +1225,59 @@ export const assistantPersonaHints = {
     hi: 'आगंतुक: Anmeldung या SCHUFA की ज़रूरत नहीं। SIM + यात्रा बीमा लें, 110 और 112 सेव करें, पासपोर्ट और बीमा PDF फ़ोन पर रखें।',
     uk: 'Для відвідувачів: Anmeldung і SCHUFA не потрібні. Оформіть SIM + туристичне страхування, збережіть 110 і 112, тримайте паспорт і PDF страховки на телефоні.',
     es: 'Visitantes: no necesitas Anmeldung ni SCHUFA. Consigue SIM + seguro de viaje, guarda 110 y 112, y lleva pasaporte y PDF del seguro en el móvil.',
+  },
+}
+
+/**
+ * Conversational phrases. Placeholders: {step} {city} {date} {days} {deadline}
+ */
+export const assistantConversation = {
+  en: {
+    greeting: "Hi! I'm your assistant for {step}. Ask me anything — documents, appointments, costs, or what to say.",
+    thanks: "You're welcome! Anything else about {step}?",
+    deadlineSoon: 'Based on your move-in date ({date}), your 14-day Anmeldung deadline is {deadline} — about {days} day(s) from today. Book a Bürgeramt appointment in {city} as early as you can.',
+    deadlineDueToday: 'Your 14-day Anmeldung deadline is today ({deadline}). If you can\'t get a slot in {city}, book the earliest available and register late — it\'s still important.',
+    deadlineOverdue: 'Your move-in date was {date}, so the 14-day Anmeldung window passed about {days} day(s) ago. Book the earliest Bürgeramt appointment in {city} and register anyway — late is far better than never.',
+    fallback: "I'm not fully sure about that one. For {step}, try a quick question below, or check the Checklist and Roleplay tabs. You can also ask me about documents, appointments, or costs.",
+  },
+  ar: {
+    greeting: 'مرحباً! أنا مساعدك في {step}. اسألني أي شيء — المستندات، المواعيد، التكاليف، أو ماذا تقول.',
+    thanks: 'على الرحب والسعة! هل من شيء آخر بخصوص {step}؟',
+    deadlineSoon: 'بناءً على تاريخ انتقالك ({date})، موعد التسجيل خلال 14 يوماً هو {deadline} — أي بعد حوالي {days} يوم من اليوم. احجز موعداً في Bürgeramt بمدينة {city} بأسرع وقت.',
+    deadlineDueToday: 'الموعد النهائي للتسجيل (14 يوماً) هو اليوم ({deadline}). إن لم تجد موعداً في {city} فاحجز أقرب موعد وسجّل ولو متأخراً — ما زال مهماً.',
+    deadlineOverdue: 'كان تاريخ انتقالك {date}، لذا انتهت مهلة التسجيل (14 يوماً) قبل حوالي {days} يوم. احجز أقرب موعد في Bürgeramt بمدينة {city} وسجّل على أي حال — المتأخر أفضل من لا شيء.',
+    fallback: 'لست متأكداً تماماً من ذلك. بخصوص {step}، جرّب أحد الأسئلة السريعة بالأسفل، أو راجع تبويبي Checklist وRoleplay. يمكنك أيضاً سؤالي عن المستندات أو المواعيد أو التكاليف.',
+  },
+  tr: {
+    greeting: 'Merhaba! {step} için asistanınızım. Bana her şeyi sorun — belgeler, randevular, maliyetler veya ne söyleyeceğiniz.',
+    thanks: 'Rica ederim! {step} hakkında başka bir şey var mı?',
+    deadlineSoon: 'Taşınma tarihinize ({date}) göre 14 günlük Anmeldung son tarihiniz {deadline} — bugünden yaklaşık {days} gün sonra. {city} şehrinde bir Bürgeramt randevusu mümkün olan en erken zamanda alın.',
+    deadlineDueToday: '14 günlük Anmeldung son tarihiniz bugün ({deadline}). {city} şehrinde yer bulamazsanız en erken randevuyu alın ve geç de olsa kaydolun — yine de önemli.',
+    deadlineOverdue: 'Taşınma tarihiniz {date} idi, yani 14 günlük Anmeldung süresi yaklaşık {days} gün önce doldu. {city} şehrinde en erken Bürgeramt randevusunu alın ve yine de kaydolun — geç olması hiç olmamasından iyidir.',
+    fallback: 'Bundan tam emin değilim. {step} için aşağıdaki hızlı sorulardan birini deneyin veya Checklist ve Roleplay sekmelerine bakın. Bana belgeler, randevular veya maliyetler hakkında da sorabilirsiniz.',
+  },
+  hi: {
+    greeting: 'नमस्ते! मैं {step} के लिए आपका सहायक हूँ। कुछ भी पूछें — दस्तावेज़, अपॉइंटमेंट, लागत, या क्या कहना है।',
+    thanks: 'आपका स्वागत है! {step} के बारे में और कुछ?',
+    deadlineSoon: 'आपकी स्थानांतरण तिथि ({date}) के अनुसार, 14-दिन की Anmeldung समय सीमा {deadline} है — आज से लगभग {days} दिन। {city} में जल्द से जल्द Bürgeramt अपॉइंटमेंट बुक करें।',
+    deadlineDueToday: 'आपकी 14-दिन की Anmeldung समय सीमा आज ({deadline}) है। यदि {city} में स्लॉट न मिले तो निकटतम बुक करें और देर से ही पंजीकरण करें — यह फिर भी महत्वपूर्ण है।',
+    deadlineOverdue: 'आपकी स्थानांतरण तिथि {date} थी, इसलिए 14-दिन की Anmeldung अवधि लगभग {days} दिन पहले बीत गई। {city} में निकटतम Bürgeramt अपॉइंटमेंट बुक करें और फिर भी पंजीकरण करें — देर से करना न करने से बेहतर है।',
+    fallback: 'मुझे इसका पूरा यकीन नहीं। {step} के लिए नीचे कोई त्वरित प्रश्न आज़माएँ, या Checklist और Roleplay टैब देखें। आप मुझसे दस्तावेज़, अपॉइंटमेंट या लागत के बारे में भी पूछ सकते हैं।',
+  },
+  uk: {
+    greeting: 'Вітаю! Я ваш помічник для {step}. Питайте будь-що — документи, записи, вартість або що казати.',
+    thanks: 'Будь ласка! Ще щось про {step}?',
+    deadlineSoon: 'На основі дати переїзду ({date}) ваш 14-денний термін Anmeldung — {deadline}, приблизно за {days} дн. від сьогодні. Запишіться до Bürgeramt у місті {city} якомога раніше.',
+    deadlineDueToday: 'Ваш 14-денний термін Anmeldung — сьогодні ({deadline}). Якщо немає місць у {city}, запишіться на найближче й зареєструйтеся навіть із запізненням — це все одно важливо.',
+    deadlineOverdue: 'Дата переїзду була {date}, тож 14-денний термін Anmeldung минув приблизно {days} дн. тому. Запишіться на найближчий час до Bürgeramt у місті {city} і зареєструйтеся попри все — краще пізно, ніж ніколи.',
+    fallback: 'Не зовсім упевнений щодо цього. Для {step} спробуйте швидке запитання нижче або перегляньте вкладки Checklist і Roleplay. Також можете запитати про документи, записи чи вартість.',
+  },
+  es: {
+    greeting: '¡Hola! Soy tu asistente para {step}. Pregúntame lo que sea — documentos, citas, costes o qué decir.',
+    thanks: '¡De nada! ¿Algo más sobre {step}?',
+    deadlineSoon: 'Según tu fecha de mudanza ({date}), tu plazo de 14 días para el Anmeldung es {deadline}, unos {days} día(s) desde hoy. Reserva una cita en el Bürgeramt de {city} lo antes posible.',
+    deadlineDueToday: 'Tu plazo de 14 días para el Anmeldung es hoy ({deadline}). Si no hay cita en {city}, reserva la más cercana y regístrate aunque sea tarde — sigue siendo importante.',
+    deadlineOverdue: 'Tu fecha de mudanza fue {date}, así que el plazo de 14 días para el Anmeldung venció hace unos {days} día(s). Reserva la cita más cercana en el Bürgeramt de {city} y regístrate igualmente — más vale tarde que nunca.',
+    fallback: 'No estoy del todo seguro de eso. Para {step}, prueba una pregunta rápida abajo o revisa las pestañas Checklist y Roleplay. También puedes preguntarme por documentos, citas o costes.',
   },
 }

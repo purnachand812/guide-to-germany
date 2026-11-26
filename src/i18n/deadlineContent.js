@@ -208,4 +208,30 @@ export const deadlineContent = {
       note: 'Debe ser válido antes de entrar para visado Schengen (cobertura 30.000 €).',
     },
   },
+  aufenthaltstitel: {
+    en: {
+      title: 'Residence permit (Ausländerbehörde)',
+      note: 'Non-EU citizens: apply before your entry visa expires (usually within 90 days).',
+    },
+    ar: {
+      title: 'تصريح الإقامة (Ausländerbehörde)',
+      note: 'لغير مواطني الاتحاد الأوروبي: قدّم قبل انتهاء تأشيرة الدخول (عادةً خلال 90 يوماً).',
+    },
+    tr: {
+      title: 'Oturma izni (Ausländerbehörde)',
+      note: 'AB dışı vatandaşlar: giriş vizeniz dolmadan başvurun (genellikle 90 gün içinde).',
+    },
+    hi: {
+      title: 'निवास परमिट (Ausländerbehörde)',
+      note: 'गैर-ईयू नागरिक: प्रवेश वीजा समाप्त होने से पहले आवेदन करें (आमतौर पर 90 दिनों के भीतर)।',
+    },
+    uk: {
+      title: 'Дозвіл на проживання (Ausländerbehörde)',
+      note: 'Для громадян не з ЄС: подайте заявку до закінчення в\'їзної візи (зазвичай протягом 90 днів).',
+    },
+    es: {
+      title: 'Permiso de residencia (Ausländerbehörde)',
+      note: 'Ciudadanos no comunitarios: solicita antes de que caduque tu visado de entrada (normalmente en 90 días).',
+    },
+  },
 }

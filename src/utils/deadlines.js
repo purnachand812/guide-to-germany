@@ -25,7 +25,7 @@ export function toLocalDateString(date) {
 }
 
 /** Compute legal/admin deadlines using the user's home-country timezone */
-export function computeDeadlines(profile, persona) {
+export function computeDeadlines(profile, persona, completedStepIds = null) {
   if (!profile?.moveInDate) return []
 
   const moveInIso = profile.moveInDate
@@ -33,12 +33,16 @@ export function computeDeadlines(profile, persona) {
 
   const timeZone = resolveTimezone(profile)
   const todayIso = getTodayInTimezone(timeZone)
+  const completedSet = completedStepIds instanceof Set
+    ? completedStepIds
+    : new Set(completedStepIds || [])
 
   const deadlines = []
 
   const add = (id, title, titleDe, daysFromMoveIn, severity, note, localeKey = id) => {
     const dueIso = addDaysToIso(moveInIso, daysFromMoveIn)
     const diff = daysBetweenIso(todayIso, dueIso)
+    const isDone = completedSet.has(id)
     deadlines.push({
       id,
       localeKey,
@@ -48,7 +52,15 @@ export function computeDeadlines(profile, persona) {
       daysLeft: diff,
       severity,
       note,
-      status: diff < 0 ? 'overdue' : diff <= 3 ? 'urgent' : diff <= 7 ? 'soon' : 'ok',
+      status: isDone
+        ? 'done'
+        : diff < 0
+          ? 'overdue'
+          : diff <= 3
+            ? 'urgent'
+            : diff <= 7
+              ? 'soon'
+              : 'ok',
       timeZone,
     })
   }
@@ -107,6 +119,14 @@ export function computeDeadlines(profile, persona) {
         'Needed for salary payments. Bring Meldebescheinigung + passport.'
       )
     }
+    add(
+      'aufenthaltstitel',
+      'Residence permit (Ausländerbehörde)',
+      'Aufenthaltstitel',
+      90,
+      'critical',
+      'Non-EU citizens: apply before your entry visa expires (usually within 90 days).'
+    )
   }
 
   if (persona === 'visitor') {
@@ -128,13 +148,9 @@ export function computeDeadlines(profile, persona) {
     )
   }
 
-  return deadlines.sort((a, b) => a.daysLeft - b.daysLeft)
-}
-
-export function formatDueDate(iso) {
-  return parseLocalDate(iso).toLocaleDateString(undefined, {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
+  return deadlines.sort((a, b) => {
+    if (a.status === 'done' && b.status !== 'done') return 1
+    if (b.status === 'done' && a.status !== 'done') return -1
+    return a.daysLeft - b.daysLeft
   })
 }

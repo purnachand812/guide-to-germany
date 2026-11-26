@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Otto – Your Germany Guide</title>
+  <meta name="description" content="Privacy Policy for Otto – Your Germany Guide (com.guidetogermany.app). Offline-first, privacy-by-design, encrypted on-device storage." />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: var(--text);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 19px;
+      color: var(--primary);
+    }
+    p, li {
+      color: #374151;
+      font-size: 15px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .highlight {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      margin: 18px 0;
+    }
+    .highlight p {
+      margin: 0;
+      color: #1e3a8a;
+      font-size: 14px;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 22px 18px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="card">
+      <span class="badge">🦉 Otto – Your Germany Guide</span>
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        <strong>App:</strong> Otto – Your Germany Guide (<code>com.guidetogermany.app</code>)<br />
+        <strong>Effective / Last updated:</strong> 26 November 2026
+      </p>
+
+      <p>
+        Otto ("the app", "we") helps newcomers navigate German administrative tasks
+        such as <em>Anmeldung</em>, tax ID, health insurance, banking, and residence permits.
+        We built Otto to be <strong>offline-first and privacy-by-design</strong>. This policy explains
+        clearly how your information is handled.
+      </p>
+
+      <div class="highlight">
+        <p>
+          <strong>Short version:</strong> No accounts. No analytics. No ads. No cloud servers.
+          Everything you enter or upload stays exclusively on your device.
+        </p>
+      </div>
+
+      <h2>1. Information Stored Locally on Your Device</h2>
+      <p>
+        All app data is stored locally inside your device's private app storage
+        (browser storage and IndexedDB). It is never transmitted to us or any third party:
+      </p>
+      <ul>
+        <li><strong>Profile &amp; Preferences:</strong> your chosen situation (student / worker / visitor), home country, timezone, destination city, move-in date, housing status, and display language.</li>
+        <li><strong>Journey Progress:</strong> checked checklist items and completed steps.</li>
+        <li><strong>Encrypted Document Vault:</strong> documents you choose to store (such as passport scans, rental contracts, or registration certificates). Files are compressed and encrypted on-device using <strong>AES-256-GCM</strong> with a key derived from your PIN via <strong>PBKDF2-SHA256 (210,000 iterations)</strong>. Android cloud backup is disabled (<code>allowBackup=false</code>) so your encrypted vault is not uploaded to external backups.</li>
+      </ul>
+
+      <h2>2. Data We Do NOT Collect or Share</h2>
+      <ul>
+        <li>We do <strong>not</strong> require user registration, accounts, or logins.</li>
+        <li>We do <strong>not</strong> collect, transmit, sell, or share any personal data.</li>
+        <li>We do <strong>not</strong> include any advertising SDKs, analytics trackers, or crash-reporting telemetry.</li>
+        <li>We never receive, store, or see your Document Vault PIN or uploaded files.</li>
+      </ul>
+
+      <h2>3. Permissions Explained</h2>
+      <ul>
+        <li><strong>Internet (<code>INTERNET</code>):</strong> used only when you tap an external official link (for example, a city <em>Bürgeramt</em> booking portal, insurer, or map search) to open it in your browser. Core guides, checklists, vocabulary, roleplay, and the assistant work offline.</li>
+        <li><strong>Location — Optional (<code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_FINE_LOCATION</code>):</strong> requested only if you tap <em>"Find nearby offices"</em>. Your coordinates are used momentarily on-device to open a Google Maps search for nearby public offices (e.g., <em>Bürgeramt</em> or <em>Ausländerbehörde</em>). Coordinates are never stored, logged, or sent to us. If you decline, the app falls back to a city-based search.</li>
+        <li><strong>Microphone — Optional (<code>RECORD_AUDIO</code>):</strong> requested only if you tap the microphone icon inside the <em>Office Roleplay</em> tab to practice speaking German. Audio is processed by your device's built-in speech recognizer and is never recorded, stored, or transmitted by Otto.</li>
+        <li><strong>File / Photo Selection:</strong> accessed only when you actively choose a file or image via the system picker to encrypt and save in your local Document Vault.</li>
+      </ul>
+
+      <h2>4. Third-Party Links</h2>
+      <p>
+        Otto provides direct convenience links to official German government websites,
+        municipal appointment portals, universities, insurers, and banks. When you tap a link,
+        it opens outside the app in your device's browser and is governed by that website's own
+        privacy policy.
+      </p>
+
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        Because all data lives solely on your device, you have complete control at any time:
+      </p>
+      <ul>
+        <li>Delete individual documents inside the <strong>Documents</strong> tab.</li>
+        <li>Reset and wipe the entire encrypted vault via <strong>Forgot PIN? Reset vault</strong>.</li>
+        <li>Erase all app data via <code>Android Settings → Apps → Otto → Storage → Clear data</code>, or by uninstalling the app.</li>
+      </ul>
+      <p>
+        <strong>Zero-knowledge notice:</strong> If you forget your vault PIN, nobody (including the developer) can recover your encrypted files. You can reset the vault to start fresh.
+      </p>
+
+      <h2>6. Children's Privacy</h2>
+      <p>
+        Otto is designed for adults and young adults handling relocation and administrative tasks in Germany.
+        It is not directed at children under 13 and does not knowingly collect personal information from anyone.
+      </p>
+
+      <h2>7. Independent, Unofficial App Disclaimer</h2>
+      <p>
+        Otto is an independent, unofficial guide and is not affiliated with the German government,
+        any <em>Bürgeramt</em>, <em>Ausländerbehörde</em>, embassy, university, health insurer, or bank.
+        Content is provided for general informational purposes only and is not legal, tax, or immigration advice.
+        Always verify current requirements directly with the relevant official authority.
+      </p>
+
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy when app features change. The "Last updated" date at the top
+        of this page reflects the latest revision.
+      </p>
+
+      <h2>9. Contact</h2>
+      <p>
+        If you have any questions about this Privacy Policy or the app, please contact:<br />
+        <a href="mailto:purnachanddandu@gmail.com">purnachanddandu@gmail.com</a>
+      </p>
+    </main>
+
+    <footer>
+      Otto – Your Germany Guide &middot; Independent, offline-first relocation assistant
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,10 +1,18 @@
 import React, { useState } from 'react'
 import { t } from '../../i18n/translations'
 import { getMeaningLabel } from '../../i18n/locale'
+import { speakGerman } from '../../utils/tts'
 
 export default function VocabularyTab({ step, language }) {
   const [activeIndex, setActiveIndex] = useState(null)
   const words = step.vocabulary || []
+
+  const playWord = (index, text) => {
+    setActiveIndex(index)
+    speakGerman(text, { onDone: () => setActiveIndex(null) })
+    // Safety reset in case no audio engine responds.
+    setTimeout(() => setActiveIndex((cur) => (cur === index ? null : cur)), 6500)
+  }
 
   return (
     <div className="space-y-3">
@@ -18,22 +26,16 @@ export default function VocabularyTab({ step, language }) {
           className="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow"
         >
           <div className="flex items-start justify-between gap-2">
-            <div className="flex-1 min-w-0">
+            <button
+              onClick={() => playWord(index, word.german)}
+              className="flex-1 min-w-0 text-left"
+              aria-label={`Play pronunciation of ${word.german}`}
+            >
               <h3 className="text-xl font-bold text-gray-900">{word.german}</h3>
               <p className="text-sm text-gray-400 mt-0.5">[{word.pronunciation}]</p>
-            </div>
+            </button>
             <button
-              onClick={() => {
-                setActiveIndex(index)
-                if ('speechSynthesis' in window) {
-                  const utter = new SpeechSynthesisUtterance(word.german)
-                  utter.lang = 'de-DE'
-                  utter.onend = () => setActiveIndex(null)
-                  speechSynthesis.speak(utter)
-                } else {
-                  setTimeout(() => setActiveIndex(null), 800)
-                }
-              }}
+              onClick={() => playWord(index, word.german)}
               className={`text-2xl px-1 shrink-0 transition-transform ${
                 activeIndex === index ? 'animate-pulse scale-110' : 'hover:scale-110'
               }`}

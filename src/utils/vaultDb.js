@@ -75,3 +75,14 @@ export async function deleteDocumentRecord(id) {
     store.delete(id)
   })
 }
+
+export async function clearVaultDb() {
+  const db = await openDb()
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction([META_STORE, DOC_STORE], 'readwrite')
+    transaction.objectStore(META_STORE).clear()
+    transaction.objectStore(DOC_STORE).clear()
+    transaction.oncomplete = () => resolve()
+    transaction.onerror = () => reject(transaction.error)
+  })
+}

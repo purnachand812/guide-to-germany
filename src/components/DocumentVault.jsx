@@ -8,6 +8,11 @@ import {
   setupVault,
   unlockVault,
   lockVault,
+  resetVault,
+  getUnlockLockoutSeconds,
+  setFilePickerActive,
+  handleAppBackground,
+  handleAppForeground,
   listDocuments,
   saveDocument,
   retrieveDocumentBlob,
@@ -83,6 +88,8 @@ export default function DocumentVault({ language, onDocumentsChange }) {
   const [loading, setLoading] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [viewer, setViewer] = useState(null)
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null)
+  const [confirmReset, setConfirmReset] = useState(false)
 
   const docTypes = getDocTypes(language)
 
@@ -101,6 +108,46 @@ export default function DocumentVault({ language, onDocumentsChange }) {
     })
   }, [refreshDocs])
 
+  useEffect(() => {
+    const syncLockedUi = () => {
+      setUnlocked(false)
+      setDocuments([])
+      setViewer((v) => {
+        if (v?.url) URL.revokeObjectURL(v.url)
+        return null
+      })
+    }
+    const onVisibility = () => {
+      if (document.hidden) {
+        handleAppBackground(syncLockedUi)
+      } else {
+        handleAppForeground(syncLockedUi)
+        if (!isVaultUnlocked()) syncLockedUi()
+      }
+    }
+    const onWindowFocus = () => {
+      // If user cancelled the file picker without choosing a file, release the guard shortly after focus returns
+      setTimeout(() => setFilePickerActive(false), 1000)
+    }
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setViewer((v) => {
+          if (v?.url) URL.revokeObjectURL(v.url)
+          return null
+        })
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('focus', onWindowFocus)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      setFilePickerActive(false)
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('focus', onWindowFocus)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [])
+
   const handleSetup = async (pin) => {
     setLoading(true)
     setPinError('')
@@ -116,16 +163,39 @@ export default function DocumentVault({ language, onDocumentsChange }) {
   }
 
   const handleUnlock = async (pin) => {
+    const lockoutSec = getUnlockLockoutSeconds()
+    if (lockoutSec > 0) {
+      setPinError(t(language, 'vaultPinLocked', { n: lockoutSec }))
+      return
+    }
     setLoading(true)
     setPinError('')
     const ok = await unlockVault(pin)
     if (!ok) {
-      setPinError(t(language, 'vaultPinWrong'))
+      const nextLock = getUnlockLockoutSeconds()
+      setPinError(
+        nextLock > 0
+          ? t(language, 'vaultPinLocked', { n: nextLock })
+          : t(language, 'vaultPinWrong')
+      )
       setLoading(false)
       return
     }
     setUnlocked(true)
     await refreshDocs()
+    setLoading(false)
+  }
+
+  const handleResetVault = async () => {
+    setLoading(true)
+    await resetVault()
+    setConfigured(false)
+    setUnlocked(false)
+    setDocuments([])
+    setViewer(null)
+    setPinError('')
+    setConfirmReset(false)
+    onDocumentsChange?.([])
     setLoading(false)
   }
 
@@ -138,6 +208,7 @@ export default function DocumentVault({ language, onDocumentsChange }) {
   }
 
   const handleFile = async (e) => {
+    setFilePickerActive(false)
     const file = e.target.files?.[0]
     if (!file) return
     setError('')
@@ -153,7 +224,8 @@ export default function DocumentVault({ language, onDocumentsChange }) {
       await saveDocument(file, typeId)
       await refreshDocs()
     } catch (err) {
-      setError(err.message === 'FILE_TOO_LARGE' ? t(language, 'fileTooLarge') : t(language, 'vaultError'))
+      console.error('Document upload failed:', err)
+      setError(err?.message === 'FILE_TOO_LARGE' ? t(language, 'fileTooLarge') : t(language, 'vaultError'))
     }
     setUploading(false)
   }
@@ -186,8 +258,9 @@ export default function DocumentVault({ language, onDocumentsChange }) {
 
   const handleDelete = async (id) => {
     await deleteDocument(id)
+    setConfirmDeleteId(null)
     await refreshDocs()
-    if (viewer) setViewer(null)
+    if (viewer) closeViewer()
   }
 
   const closeViewer = () => {
@@ -232,6 +305,40 @@ export default function DocumentVault({ language, onDocumentsChange }) {
             loading={loading}
           />
           <p className="text-[10px] text-gray-400 mt-4 leading-relaxed">{t(language, 'vaultZeroKnowledge')}</p>
+          {configured && (
+            <div className="mt-4 pt-3 border-t border-gray-100 text-center">
+              {!confirmReset ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(true)}
+                  className="text-xs text-gray-400 hover:text-red-600 underline"
+                >
+                  {t(language, 'vaultReset')}
+                </button>
+              ) : (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-left space-y-2">
+                  <p className="text-xs text-red-800 leading-snug">{t(language, 'vaultResetConfirm')}</p>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={handleResetVault}
+                      disabled={loading}
+                      className="flex-1 bg-red-600 text-white text-xs font-bold py-2 rounded-lg"
+                    >
+                      {t(language, 'vaultResetConfirmBtn')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmReset(false)}
+                      className="flex-1 bg-white border border-gray-200 text-gray-700 text-xs font-semibold py-2 rounded-lg"
+                    >
+                      {t(language, 'cancel')}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
 
@@ -252,7 +359,10 @@ export default function DocumentVault({ language, onDocumentsChange }) {
             </select>
             <input ref={inputRef} type="file" accept="image/*,.pdf" className="hidden" onChange={handleFile} />
             <button
-              onClick={() => inputRef.current?.click()}
+              onClick={() => {
+                setFilePickerActive(true)
+                inputRef.current?.click()
+              }}
               disabled={uploading}
               className="w-full bg-primary hover:bg-primary-dark disabled:bg-gray-300 text-white font-semibold py-3 rounded-xl transition-colors"
             >
@@ -292,25 +402,47 @@ export default function DocumentVault({ language, onDocumentsChange }) {
                       </div>
                     </div>
                     <div className="flex gap-2 mt-3">
-                      <button
-                        onClick={() => handleView(doc)}
-                        className="flex-1 text-xs font-semibold py-2 rounded-lg bg-violet-50 text-violet-800 border border-violet-100"
-                      >
-                        👁 {t(language, 'vaultView')}
-                      </button>
-                      <button
-                        onClick={() => handleDownload(doc)}
-                        className="flex-1 text-xs font-semibold py-2 rounded-lg bg-blue-50 text-primary border border-blue-100"
-                      >
-                        ⬇ {t(language, 'vaultDownload')}
-                      </button>
-                      <button
-                        onClick={() => handleDelete(doc.id)}
-                        className="px-3 text-gray-400 hover:text-red-500 text-sm"
-                        aria-label="Delete"
-                      >
-                        🗑
-                      </button>
+                      {confirmDeleteId === doc.id ? (
+                        <div className="w-full flex items-center justify-between gap-2 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                          <span className="text-xs text-red-800 font-medium">{t(language, 'vaultDeleteConfirm')}</span>
+                          <div className="flex gap-1.5 shrink-0">
+                            <button
+                              onClick={() => handleDelete(doc.id)}
+                              className="text-xs font-bold bg-red-600 text-white px-2.5 py-1 rounded-md"
+                            >
+                              {t(language, 'delete')}
+                            </button>
+                            <button
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="text-xs font-semibold bg-white border border-gray-200 text-gray-700 px-2.5 py-1 rounded-md"
+                            >
+                              {t(language, 'cancel')}
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <button
+                            onClick={() => handleView(doc)}
+                            className="flex-1 text-xs font-semibold py-2 rounded-lg bg-violet-50 text-violet-800 border border-violet-100"
+                          >
+                            👁 {t(language, 'vaultView')}
+                          </button>
+                          <button
+                            onClick={() => handleDownload(doc)}
+                            className="flex-1 text-xs font-semibold py-2 rounded-lg bg-blue-50 text-primary border border-blue-100"
+                          >
+                            ⬇ {t(language, 'vaultDownload')}
+                          </button>
+                          <button
+                            onClick={() => setConfirmDeleteId(doc.id)}
+                            className="px-3 text-gray-400 hover:text-red-500 text-sm"
+                            aria-label="Delete"
+                          >
+                            🗑
+                          </button>
+                        </>
+                      )}
                     </div>
                   </div>
                 )

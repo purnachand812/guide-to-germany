@@ -237,6 +237,42 @@ export const otherFlows = {
     { german: 'Erzählen Sie mehr.', english: 'Tell me more.' }
   ),
 
+  aufenthaltstitel: linearFlow(
+    { german: 'Guten Tag, Ausländerbehörde. Wie kann ich Ihnen helfen?', english: 'Hello, Immigration Office. How can I help you?' },
+    [
+      {
+        id: 'start',
+        questionDe: 'Möchten Sie einen Aufenthaltstitel beantragen?',
+        questionEn: 'Would you like to apply for a residence permit?',
+        keywords: [['aufenthaltstitel', 'residence', 'permit', 'visa', 'visum', 'beantragen']],
+        onMatch: () => R(
+          'Haben Sie Reisepass, biometrisches Foto, Meldebescheinigung und Finanzierungsnachweis dabei?',
+          'Do you have your passport, biometric photo, registration certificate, and proof of finances?',
+          'check_docs'
+        ),
+      },
+      {
+        id: 'check_docs',
+        questionDe: 'Haben Sie alle Unterlagen dabei?',
+        questionEn: 'Do you have all your documents with you?',
+        onNo: () => R(
+          'Bitte bringen Sie Reisepass, Meldebescheinigung, Krankenversicherung und Finanzierungsnachweis mit.',
+          'Please bring your passport, registration certificate, health insurance, and proof of finances.',
+          'check_docs'
+        ),
+      },
+      {
+        id: 'fiktion',
+        questionDe: 'Brauchen Sie eine Fiktionsbescheinigung bis die Karte fertig ist?',
+        questionEn: 'Do you need a provisional certificate (Fiktionsbescheinigung) until the card is ready?',
+        doneDe: 'Perfekt. Ihre Karte kommt in 4–6 Wochen. Hier ist Ihre Fiktionsbescheinigung!',
+        doneEn: 'Perfect. Your card arrives in 4–6 weeks. Here is your provisional certificate!',
+        keywords: [['fiktion', 'provisional', 'ablauf', 'expire', 'ja', 'yes']],
+      },
+    ],
+    { german: 'Bitte nennen Sie Ihr Anliegen für den Aufenthaltstitel.', english: 'Please state your request regarding the residence permit.' }
+  ),
+
   sim: linearFlow(
     { german: 'Guten Tag! Kann ich helfen?', english: 'Hello! Can I help?' },
     [

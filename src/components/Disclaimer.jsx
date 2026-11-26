@@ -1,7 +1,7 @@
 import React from 'react'
 import { t } from '../i18n/translations'
 
-const PRIVACY_URL = 'https://REPLACE_WITH_YOUR_PRIVACY_POLICY_URL'
+const PRIVACY_URL = 'https://purnachand812.github.io/guide-to-germany/privacy-policy.html'
 
 export default function Disclaimer({ language, onAccept }) {
   const points = [

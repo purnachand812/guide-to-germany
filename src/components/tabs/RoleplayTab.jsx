@@ -3,6 +3,9 @@ import { t } from '../../i18n/translations'
 import { createRoleplayEngine } from '../../agent/roleplayAgent'
 import { thinkingDelay } from '../../agent/textUtils'
 import { getLanguageColumnLabel } from '../../i18n/locale'
+import { startListening, isSttAvailable } from '../../utils/stt'
+import { speakGerman } from '../../utils/tts'
+import { getCity } from '../../data/cities'
 
 const SCENARIOS = [
   { id: 'standard', labelKey: 'scenarioStandard' },
@@ -22,8 +25,21 @@ function MessageRow({ msg, language, isUser }) {
             : 'bg-white border border-blue-100 rounded-tl-sm shadow-sm'
         }`}
       >
-        <div className={`text-[10px] font-bold mb-1 ${isUser ? 'text-blue-100' : 'text-blue-600'}`}>
-          {isUser ? '🙋' : '👤'} {label}
+        <div className="flex items-center justify-between gap-1 mb-1">
+          <div className={`text-[10px] font-bold ${isUser ? 'text-blue-100' : 'text-blue-600'}`}>
+            {isUser ? '🙋' : '👤'} {label}
+          </div>
+          {!isUser && msg.german && (
+            <button
+              type="button"
+              onClick={() => speakGerman(msg.german)}
+              aria-label={t(language, 'listenGerman')}
+              title={t(language, 'listenGerman')}
+              className="text-xs opacity-70 hover:opacity-100 active:scale-95 transition-transform"
+            >
+              🔊
+            </button>
+          )}
         </div>
         <p className={`leading-relaxed ${isUser ? 'text-white' : 'text-gray-900'}`}>{msg.german || '—'}</p>
       </div>
@@ -41,7 +57,7 @@ function MessageRow({ msg, language, isUser }) {
   )
 }
 
-export default function RoleplayTab({ step, language }) {
+export default function RoleplayTab({ step, cityId, language }) {
   const engineRef = useRef(null)
   const [scenario, setScenario] = useState('standard')
   const [conversation, setConversation] = useState([])
@@ -57,8 +73,9 @@ export default function RoleplayTab({ step, language }) {
     .map((m) => ({ german: m.german, english: m.english }))
 
   const initEngine = useCallback(() => {
-    engineRef.current = createRoleplayEngine(step.id, scenario)
-  }, [step.id, scenario])
+    const city = cityId && cityId !== 'other' ? getCity(cityId)?.name : null
+    engineRef.current = createRoleplayEngine(step.id, scenario, city)
+  }, [step.id, scenario, cityId])
 
   const scrollToBottom = useCallback(() => {
     scrollRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -109,25 +126,29 @@ export default function RoleplayTab({ step, language }) {
     setLoading(false)
   }
 
-  const startVoice = () => {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition
-    if (!SR) {
-      alert('Voice input is not supported in this browser. Try Chrome.')
-      return
-    }
-    const rec = new SR()
-    rec.lang = 'de-DE'
-    rec.interimResults = false
-    rec.maxAlternatives = 1
-    setListening(true)
-    rec.onresult = (e) => {
-      const text = e.results[0][0].transcript
-      setInput(text)
-      sendReply(text)
-    }
-    rec.onerror = () => setListening(false)
-    rec.onend = () => setListening(false)
-    rec.start()
+  const [voiceError, setVoiceError] = useState('')
+
+  const startVoice = async () => {
+    if (listening || loading) return
+    setVoiceError('')
+    await startListening({
+      lang: 'de-DE',
+      onStart: () => setListening(true),
+      onResult: (text) => {
+        if (text) {
+          setInput(text)
+          sendReply(text)
+        }
+      },
+      onError: (err) => {
+        setListening(false)
+        if (err === 'permission') setVoiceError(t(language, 'voicePermission'))
+        else if (err === 'unsupported') setVoiceError(t(language, 'voiceUnsupported'))
+        else if (err === 'no-speech') setVoiceError(t(language, 'voiceNoSpeech'))
+        else setVoiceError(t(language, 'voiceError'))
+      },
+      onEnd: () => setListening(false),
+    })
   }
 
   const showScenarios = step.id === 'anmeldung'
@@ -235,16 +256,18 @@ export default function RoleplayTab({ step, language }) {
 
           {!completed && (
             <div className="flex gap-2">
-              <button
-                onClick={startVoice}
-                disabled={loading || listening}
-                title={t(language, 'voiceInput')}
-                className={`shrink-0 w-11 h-11 rounded-xl border flex items-center justify-center text-lg transition-colors ${
-                  listening ? 'bg-red-100 border-red-300 animate-pulse' : 'bg-white border-gray-200 hover:bg-blue-50'
-                }`}
-              >
-                🎤
-              </button>
+              {isSttAvailable() && (
+                <button
+                  onClick={startVoice}
+                  disabled={loading || listening}
+                  title={t(language, 'voiceInput')}
+                  className={`shrink-0 w-11 h-11 rounded-xl border flex items-center justify-center text-lg transition-colors ${
+                    listening ? 'bg-red-100 border-red-300 animate-pulse' : 'bg-white border-gray-200 hover:bg-blue-50'
+                  }`}
+                >
+                  🎤
+                </button>
+              )}
               <input
                 type="text"
                 value={input}
@@ -262,6 +285,10 @@ export default function RoleplayTab({ step, language }) {
                 {loading ? '…' : t(language, 'send')}
               </button>
             </div>
+          )}
+
+          {voiceError && !completed && (
+            <p className="text-xs text-red-500 -mt-1">{voiceError}</p>
           )}
         </>
       )}

@@ -3,10 +3,32 @@ import { detectBrowserCountryCode, timezoneForCountry } from './timezone'
 
 const KEYS = {
   profile: 'gtg_profile',
-  documents: 'gtg_documents',
   checklist: 'gtg_checklist',
   completedSteps: 'gtg_completed',
   disclaimer: 'gtg_disclaimer_ack',
+  tour: 'gtg_tour_done',
+  mascotOff: 'gtg_mascot_off',
+  celebrated: 'gtg_journey_celebrated',
+  language: 'gtg_language',
+}
+
+const VALID_LANGS = ['en', 'ar', 'tr', 'hi', 'uk', 'es']
+
+export function loadLanguage() {
+  try {
+    const saved = localStorage.getItem(KEYS.language)
+    return VALID_LANGS.includes(saved) ? saved : 'en'
+  } catch {
+    return 'en'
+  }
+}
+
+export function saveLanguage(lang) {
+  try {
+    if (VALID_LANGS.includes(lang)) localStorage.setItem(KEYS.language, lang)
+  } catch {
+    /* ignore */
+  }
 }
 
 export function loadJson(key, fallback) {
@@ -40,14 +62,6 @@ export function saveProfile(profile) {
   saveJson(KEYS.profile, profile)
 }
 
-export function loadDocuments() {
-  return loadJson(KEYS.documents, [])
-}
-
-export function saveDocuments(docs) {
-  saveJson(KEYS.documents, docs)
-}
-
 export function loadChecklist() {
   return loadJson(KEYS.checklist, {})
 }
@@ -75,6 +89,55 @@ export function isDisclaimerAccepted() {
 export function acceptDisclaimer() {
   try {
     localStorage.setItem(KEYS.disclaimer, '1')
+  } catch {
+    /* ignore */
+  }
+}
+
+export function isTourDone() {
+  try {
+    return localStorage.getItem(KEYS.tour) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function markTourDone() {
+  try {
+    localStorage.setItem(KEYS.tour, '1')
+  } catch {
+    /* ignore */
+  }
+}
+
+export function isMascotEnabled() {
+  try {
+    return localStorage.getItem(KEYS.mascotOff) !== '1'
+  } catch {
+    return true
+  }
+}
+
+export function setMascotEnabled(enabled) {
+  try {
+    if (enabled) localStorage.removeItem(KEYS.mascotOff)
+    else localStorage.setItem(KEYS.mascotOff, '1')
+  } catch {
+    /* ignore */
+  }
+}
+
+export function isJourneyCelebrated() {
+  try {
+    return localStorage.getItem(KEYS.celebrated) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function markJourneyCelebrated() {
+  try {
+    localStorage.setItem(KEYS.celebrated, '1')
   } catch {
     /* ignore */
   }

@@ -4,6 +4,7 @@ import { t } from '../../i18n/translations'
 export default function ChecklistTab({
   step,
   checklist,
+  isStepComplete = false,
   onToggleChecklistItem,
   onMarkComplete,
   onGoToVault,
@@ -82,9 +83,16 @@ export default function ChecklistTab({
           {onMarkComplete && (
             <button
               onClick={onMarkComplete}
-              className="mt-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors"
+              disabled={isStepComplete}
+              className={`mt-3 text-sm font-semibold px-4 py-2 rounded-xl transition-colors ${
+                isStepComplete
+                  ? 'bg-emerald-100 text-emerald-800 cursor-default'
+                  : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+              }`}
             >
-              Mark step as complete ✓
+              {isStepComplete
+                ? `✓ ${t(language, 'stepMarkedComplete')}`
+                : `${t(language, 'markStepComplete')} ✓`}
             </button>
           )}
         </div>

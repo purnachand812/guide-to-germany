@@ -1,11 +1,11 @@
-# Google Play Store Listing — Guide to Germany
+# Google Play Store Listing — Otto
 
 Copy-paste these into the Play Console. Replace items marked `[…]`.
 
 ---
 
 ## App identity
-- **App name:** Guide to Germany
+- **App name:** Otto – Your Germany Guide
 - **Package name:** `com.guidetogermany.app`
 - **Default language:** English (United States)
 - **App or game:** App
@@ -16,15 +16,15 @@ Copy-paste these into the Play Console. Replace items marked `[…]`.
 ---
 
 ## Short description (max 80 characters)
-> Your offline co-pilot for German life admin: Anmeldung, visas, deadlines & more.
+> Meet Otto: your offline guide to German life admin — Anmeldung, visas & more.
 
-(79 chars — verify after any edit.)
+(76 chars — verify after any edit.)
 
 ---
 
 ## Full description (max 4000 characters)
 
-Moving to Germany? Guide to Germany is your friendly, offline-first co-pilot for the paperwork that overwhelms every newcomer — students, workers, and visitors alike.
+Moving to Germany? Meet Otto — your friendly, offline-first guide through the paperwork that overwhelms every newcomer — students, workers, and visitors alike.
 
 No accounts. No tracking. No data leaves your phone.
 
@@ -48,14 +48,14 @@ WORKS OFFLINE
 The core guidance, checklists, vocabulary, and assistant all work without an internet connection.
 
 IMPORTANT
-Guide to Germany is an independent, unofficial app. It is not affiliated with the German government, any Bürgeramt, embassy, university, insurer, or bank. It provides general information only and is not legal, financial, or immigration advice. Always confirm requirements with the relevant official authority.
+Otto is an independent, unofficial app. It is not affiliated with the German government, any Bürgeramt, embassy, university, insurer, or bank. It provides general information only and is not legal, financial, or immigration advice. Always confirm requirements with the relevant official authority.
 
 ---
 
 ## Contact details
-- **Email:** [REPLACE_WITH_YOUR_EMAIL]
-- **Privacy Policy URL:** [REPLACE_WITH_HOSTED_URL of store-assets/privacy-policy.html]
-- **Website (optional):** [optional]
+- **Email:** purnachanddandu@gmail.com
+- **Privacy Policy URL:** https://purnachand812.github.io/guide-to-germany/privacy-policy.html
+- **Website (optional):** https://purnachand812.github.io/guide-to-germany/
 
 ---
 
@@ -71,7 +71,7 @@ opening official third-party links the user taps, in their browser.
 If the console insists on per-category answers, use:
 - Personal info: **Not collected**
 - Financial info: **Not collected**
-- Location: **Not collected**
+- Location: **Not collected.** The app requests location only when the user taps "Find nearby offices"; the coordinates are used once on-device to open a maps search and are never stored or transmitted. (Approximate/precise location permission is declared for this optional feature only.)
 - Files & docs: Stored **on-device only**, **not collected/transmitted**, encrypted at rest.
 - App activity / analytics: **Not collected**
 - Device identifiers: **Not collected**
@@ -79,7 +79,7 @@ If the console insists on per-category answers, use:
 **Is all user data encrypted in transit?** Not applicable (no data transmitted). Documents
 are encrypted at rest on the device.
 **Do you provide a way for users to request data deletion?** Yes — users delete data in-app
-or via Android Settings → Apps → Guide to Germany → Storage → Clear data.
+or via Android Settings → Apps → Otto → Storage → Clear data.
 
 ---
 

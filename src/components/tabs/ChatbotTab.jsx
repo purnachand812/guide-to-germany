@@ -2,8 +2,10 @@ import React, { useState, useEffect, useRef } from 'react'
 import { t } from '../../i18n/translations'
 import { getAssistantReply } from '../../agent/assistantAgent'
 import { thinkingDelay } from '../../agent/textUtils'
+import { getCity } from '../../data/cities'
+import { localizeCity } from '../../i18n/locale'
 
-export default function ChatbotTab({ step, persona, language }) {
+export default function ChatbotTab({ step, persona, language, profile }) {
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -25,7 +27,7 @@ export default function ChatbotTab({ step, persona, language }) {
     setMessages([])
   }, [step.id, language])
 
-  const sendMessage = async (text = input) => {
+  const sendMessage = async (text = input, faqIndex = undefined) => {
     const trimmed = text.trim()
     if (!trimmed || loading) return
 
@@ -35,7 +37,15 @@ export default function ChatbotTab({ step, persona, language }) {
 
     await thinkingDelay(400 + Math.random() * 300)
 
-    const reply = getAssistantReply(step.id, trimmed, persona, language)
+    const cityName = profile?.cityId ? localizeCity(getCity(profile.cityId), language).name : null
+    const reply = getAssistantReply(step.id, trimmed, {
+      persona,
+      language,
+      stepTitle: step.titleEnglish || step.titleGerman,
+      cityName,
+      profile,
+      faqIndex,
+    })
     setMessages((prev) => [...prev, { role: 'assistant', content: reply }])
     setLoading(false)
   }
@@ -90,7 +100,7 @@ export default function ChatbotTab({ step, persona, language }) {
           {suggestions.map((s, i) => (
             <button
               key={i}
-              onClick={() => sendMessage(s)}
+              onClick={() => sendMessage(s, i)}
               disabled={loading}
               className="bg-white hover:bg-blue-50 border border-gray-200 hover:border-primary/30 text-gray-700 px-3 py-1.5 rounded-full text-xs transition-colors disabled:opacity-50"
             >

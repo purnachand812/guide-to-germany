@@ -3,8 +3,9 @@ import { localizeRoleplayText } from '../i18n/roleplayLocales'
 
 /** Core engine — reads user text, applies state handlers + yes/no fallbacks */
 export class RoleplayEngine {
-  constructor(flow) {
+  constructor(flow, options = {}) {
     this.flow = flow
+    this.cityName = options.cityName || null
     this.reset()
   }
 
@@ -65,10 +66,14 @@ export class RoleplayEngine {
     this.lastGerman = result.german
 
     const english = result.english
+    const replaceCity = (s) =>
+      this.cityName && typeof s === 'string'
+        ? s.replace(/\bBerlin\b/g, this.cityName)
+        : s
     return {
-      german: result.german,
-      english,
-      local: localizeRoleplayText(english, lang),
+      german: replaceCity(result.german),
+      english: replaceCity(english),
+      local: replaceCity(localizeRoleplayText(english, lang)),
       done: Boolean(result.done),
     }
   }

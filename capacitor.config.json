@@ -1,6 +1,6 @@
 {
   "appId": "com.guidetogermany.app",
-  "appName": "Guide to Germany",
+  "appName": "Otto",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

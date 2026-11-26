@@ -3,6 +3,7 @@ import { t } from '../i18n/translations'
 
 const tabs = [
   { id: 'journey', icon: '🗺️', labelKey: 'navJourney' },
+  { id: 'help', icon: '💡', labelKey: 'navHelp' },
   { id: 'deadlines', icon: '⏰', labelKey: 'navDeadlines' },
   { id: 'docs', icon: '📁', labelKey: 'navDocs' },
 ]

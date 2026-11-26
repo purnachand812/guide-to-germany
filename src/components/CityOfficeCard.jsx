@@ -5,7 +5,12 @@ import { t } from '../i18n/translations'
 
 export default function CityOfficeCard({ cityId, stepId, language }) {
   const city = localizeCity(getCity(cityId), language)
-  const officeKey = stepId === 'anmeldung' ? 'anmeldung' : null
+  const officeKey =
+    stepId === 'anmeldung'
+      ? 'anmeldung'
+      : stepId === 'aufenthaltstitel'
+        ? 'auslander'
+        : null
   const office = officeKey ? city.offices?.[officeKey] : null
 
   if (!office) return null
@@ -22,16 +27,6 @@ export default function CityOfficeCard({ cityId, stepId, language }) {
         {office.phone && <p className="text-gray-600">📞 {office.phone}</p>}
         {office.hours && <p className="text-gray-600">🕐 {office.hours}</p>}
         <p className="text-xs text-indigo-700 bg-indigo-50 rounded-lg p-2 mt-2">{city.tip}</p>
-        {office.bookUrl && (
-          <a
-            href={office.bookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 mt-2 bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-primary-dark transition-colors"
-          >
-            {t(language, 'bookAppointment')} ↗
-          </a>
-        )}
       </div>
     </div>
   )

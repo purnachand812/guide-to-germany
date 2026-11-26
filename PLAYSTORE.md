@@ -1,4 +1,4 @@
-# Publish Guide to Germany on Google Play
+# Publish Otto on Google Play
 
 This project is a **native Android app** built with [Capacitor](https://capacitorjs.com/) — your React UI runs inside a real Android WebView, packaged as an APK/AAB for the Play Store.
 
@@ -60,7 +60,7 @@ Output: `android/app/release/app-release.aab`
 
 | Item | Value |
 |------|--------|
-| App name | Guide to Germany |
+| App name | Otto – Your Germany Guide |
 | Package name | `com.guidetogermany.app` |
 | Category | Travel & Local or Education |
 | Privacy policy URL | Required (host a simple page — no user accounts, data stays on device) |
@@ -97,7 +97,7 @@ Requires Mac + Xcode + Apple Developer account ($99/year).
 | Field | Value |
 |-------|--------|
 | App ID | `com.guidetogermany.app` |
-| Display name | Guide to Germany |
+| Display name | Otto |
 | Version | `1.0.0` (update in `android/app/build.gradle` for each release) |
 
 ## Notes
